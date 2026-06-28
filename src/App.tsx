@@ -4,6 +4,7 @@ import { Setup } from "./ui/Setup";
 import { Disclaimer } from "./ui/Disclaimer";
 import { Home } from "./ui/Home";
 import { Fertilizer } from "./ui/Fertilizer";
+import { Calendar } from "./ui/Calendar";
 import { ResultField } from "./ui/ResultField";
 import { ResultFruit } from "./ui/ResultFruit";
 import type { Crop } from "./lib/types";
@@ -15,6 +16,7 @@ type Screen =
   | "disclaimer"
   | "home"
   | "fertilizer"
+  | "calendar"
   | "result-field"
   | "result-fruit";
 
@@ -77,6 +79,10 @@ function App() {
     );
   }
 
+  if (screen === "calendar") {
+    return <Calendar onBack={() => setScreen("home")} />;
+  }
+
   if (screen === "result-field" && activeCrop && fieldResult) {
     return (
       <ResultField
@@ -102,6 +108,7 @@ function App() {
       profile={profile!}
       onSetup={() => setScreen("setup")}
       onFertilizer={() => setScreen("fertilizer")}
+      onCalendar={() => setScreen("calendar")}
     />
   );
 }

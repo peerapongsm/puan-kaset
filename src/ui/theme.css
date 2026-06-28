@@ -758,6 +758,110 @@ body {
   line-height: 1.6;
 }
 
+/* ---------- Calendar: Month List ---------- */
+.cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+}
+
+.cal-month {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-sm);
+  border-radius: var(--r-sm);
+}
+
+.cal-month--active {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border);
+  border-left: 5px solid var(--primary);
+  padding: var(--gap-sm) var(--gap-md) var(--gap-sm) var(--gap-sm);
+}
+
+.cal-month--empty {
+  opacity: 0.32;
+  padding: 4px var(--gap-sm);
+  border-left: 3px solid var(--border);
+}
+
+.cal-month-name {
+  font-size: var(--size-base);
+  font-weight: 800;
+  color: var(--primary);
+  min-width: 52px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.cal-month-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-activities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-activities li {
+  font-size: var(--size-sm);
+  color: var(--text);
+  line-height: 1.55;
+  padding-left: 1.1em;
+  position: relative;
+}
+
+.cal-activities li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cal-pests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.cal-pest-chip {
+  font-size: var(--size-xs);
+  font-weight: 700;
+  color: var(--warn-text);
+  background-color: var(--warn-bg);
+  border: 1.5px solid var(--warn-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  line-height: 1.5;
+}
+
+.cal-month-dash {
+  font-size: var(--size-sm);
+  color: var(--text-light);
+  padding-top: 2px;
+}
+
+.cal-empty {
+  background-color: var(--accent-tint);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--gap-xl) var(--gap-md);
+  font-size: var(--size-lg);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.7;
+}
+
 /* ---------- Scrollbar (Chromium/WebView2) ---------- */
 ::-webkit-scrollbar { width: 7px; }
 ::-webkit-scrollbar-track { background: var(--bg); }

@@ -14,9 +14,10 @@ interface Props {
   profile: Profile;
   onSetup: () => void;
   onFertilizer: () => void;
+  onCalendar: () => void;
 }
 
-export function Home({ profile, onSetup, onFertilizer }: Props) {
+export function Home({ profile, onSetup, onFertilizer, onCalendar }: Props) {
   const regionLabel = REGION_LABELS[profile.region as RegionKey] ?? profile.region;
 
   return (
@@ -42,9 +43,7 @@ export function Home({ profile, onSetup, onFertilizer }: Props) {
 
           <button
             className="btn-hero accent"
-            onClick={() => {
-              /* T10: planting calendar */
-            }}
+            onClick={onCalendar}
           >
             <span className="hero-icon">📅</span>
             <div className="hero-text">
