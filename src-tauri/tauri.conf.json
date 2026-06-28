@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "project-10-farmer-companion",
+  "productName": "Puan Kaset",
   "version": "0.1.0",
   "identifier": "com.puankaset.app",
   "build": {
@@ -12,9 +12,9 @@
   "app": {
     "windows": [
       {
-        "title": "project-10-farmer-companion",
-        "width": 800,
-        "height": 600
+        "title": "เพื่อนเกษตร",
+        "width": 900,
+        "height": 720
       }
     ],
     "security": {
