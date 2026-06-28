@@ -1,0 +1,53 @@
+{
+  "slug": "rambutan",
+  "nameTh": "เงาะ",
+  "kind": "fruit",
+  "source": "กรมวิชาการเกษตร — คำแนะนำการใช้ปุ๋ยเงาะ (doa.go.th/hort/?page_id=52340; doa.go.th/hort/?page_id=52334)",
+  "fruit": [
+    {
+      "stage": "บำรุงต้น (หลังเก็บเกี่ยว)",
+      "formula": "15-15-15",
+      "kgPerTreeByAge": {
+        "young": [1, 1.5],
+        "mid": [1, 2],
+        "bearing": [2, 3]
+      },
+      "whenNote": "ต้นเล็ก 4 ครั้ง/ปี; ต้นใหญ่ใส่หลังเก็บเกี่ยว"
+    },
+    {
+      "stage": "เร่งตาดอก (ก่อนออกดอก)",
+      "formula": "8-24-24",
+      "kgPerTreeByAge": {
+        "young": [0, 0],
+        "mid": [1, 2],
+        "bearing": [2, 3]
+      },
+      "whenNote": "เพื่อกระตุ้นการออกดอก"
+    },
+    {
+      "stage": "บำรุงผล",
+      "formula": "15-15-15",
+      "kgPerTreeByAge": {
+        "young": [0, 0],
+        "mid": [1, 2],
+        "bearing": [1, 2]
+      },
+      "whenNote": "หลังดอกบาน — ระยะผลพัฒนา"
+    }
+  ],
+  "calendarByRegion": {
+    "north": [],
+    "northeast": [],
+    "central": [
+      { "month": 3, "activities": ["บำรุงต้นหลังเก็บเกี่ยว/ตัดแต่งกิ่ง"], "pests": [] },
+      { "month": 5, "activities": ["กระตุ้นออกดอก/ใส่ปุ๋ยเร่งดอก"], "pests": ["เพลี้ยแป้ง"] },
+      { "month": 8, "activities": ["เก็บเกี่ยว (ภาคตะวันออก)"], "pests": ["หนอนเจาะผล", "ไรแดง"] }
+    ],
+    "south": [
+      { "month": 3, "activities": ["บำรุงต้น/ตัดแต่งกิ่ง/ใส่ปุ๋ยบำรุงต้น"], "pests": [] },
+      { "month": 5, "activities": ["กระตุ้นออกดอก/ใส่ปุ๋ยเร่งดอก"], "pests": ["เพลี้ยแป้ง"] },
+      { "month": 7, "activities": ["บำรุงผล/ใส่ปุ๋ยบำรุงผล"], "pests": ["หนอนเจาะผล"] },
+      { "month": 8, "activities": ["เก็บเกี่ยว (มิ.ย.–ส.ค.)"], "pests": ["ไรแดง"] }
+    ]
+  }
+}

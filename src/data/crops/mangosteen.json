@@ -1,0 +1,52 @@
+{
+  "slug": "mangosteen",
+  "nameTh": "มังคุด",
+  "kind": "fruit",
+  "source": "กรมวิชาการเกษตร — คำแนะนำการใช้ปุ๋ยมังคุด (rakbankerd.com/article/9086; doa.go.th/hort/?page_id=52744)",
+  "fruit": [
+    {
+      "stage": "บำรุงต้น (หลังเก็บเกี่ยว)",
+      "formula": "15-15-15",
+      "kgPerTreeByAge": {
+        "young": [0.5, 0.5],
+        "mid": [1, 2],
+        "bearing": [2, 3]
+      },
+      "whenNote": "ปีละ 2 ครั้ง ต้น-ปลายฝน"
+    },
+    {
+      "stage": "เร่งตาดอก (ก่อนออกดอก)",
+      "formula": "8-24-24",
+      "kgPerTreeByAge": {
+        "young": [0, 0],
+        "mid": [0, 0],
+        "bearing": [2, 3]
+      },
+      "whenNote": "1-2 เดือนก่อนออกดอก (ต.ค.–พ.ย.)"
+    },
+    {
+      "stage": "บำรุงผล",
+      "formula": "13-13-21",
+      "kgPerTreeByAge": {
+        "young": [0, 0],
+        "mid": [0, 0],
+        "bearing": [1, 2]
+      },
+      "whenNote": "หลังออกดอก — ระยะผลอ่อน"
+    }
+  ],
+  "calendarByRegion": {
+    "north": [],
+    "northeast": [],
+    "central": [
+      { "month": 10, "activities": ["กระตุ้นการออกดอก/ใส่ปุ๋ยเร่งดอก"], "pests": [] },
+      { "month": 1, "activities": ["บำรุงผล/ใส่ปุ๋ยบำรุงผล"], "pests": ["หนอนเจาะผล"] },
+      { "month": 5, "activities": ["เก็บเกี่ยว (พื้นที่ภาคตะวันออก)"], "pests": ["แมลงสาบ"] }
+    ],
+    "south": [
+      { "month": 10, "activities": ["กระตุ้นออกดอก/ใส่ปุ๋ยเร่งดอก"], "pests": [] },
+      { "month": 12, "activities": ["บำรุงผล/ใส่ปุ๋ยบำรุงผล"], "pests": ["หนอนเจาะผล"] },
+      { "month": 4, "activities": ["เก็บเกี่ยว (ภาคใต้ เม.ย.–มิ.ย.)"], "pests": ["แมลงสาบ"] }
+    ]
+  }
+}
