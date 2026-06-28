@@ -32,3 +32,17 @@ test("bag math: K2O low [6,9] -> 0-0-60 [10,15] kg", () => {
   const bag = res.bags.find((b) => b.material === "0-0-60")!;
   expect(round(bag.kgPerRaiRange)).toEqual([10, 15]);
 });
+
+test("rice medium P / medium K: 46-0-0 range is ascending and correct", () => {
+  const rice = getCrop("rice")!;
+  const res = recommendField(rice, { n: "medium", p: "medium", k: "medium" });
+  const ureaBag = res.bags.find((b) => b.material === "46-0-0")!;
+  // Expected: urea_min=(8-3.91)/0.46≈8.88, urea_max=(9-1.96)/0.46≈15.31
+  expect(round(ureaBag.kgPerRaiRange)).toEqual([8.9, 15.3]);
+  // Assert range is ascending
+  expect(ureaBag.kgPerRaiRange[0]).toBeLessThanOrEqual(ureaBag.kgPerRaiRange[1]);
+  // Assert all bags have ascending ranges as a defensive check
+  res.bags.forEach((bag) => {
+    expect(bag.kgPerRaiRange[0]).toBeLessThanOrEqual(bag.kgPerRaiRange[1]);
+  });
+});
