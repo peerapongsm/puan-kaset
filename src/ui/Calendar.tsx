@@ -132,7 +132,7 @@ export function Calendar({ onBack }: Props) {
           )}
 
           <div className="source-line mt-md">
-            📚 ที่มา: {crop.source}
+            📚 ที่มา: ปฏิทินการผลิตพืชโดยประมาณ — ตรวจสอบช่วงเวลากับเกษตรอำเภอในพื้นที่
           </div>
 
           <div className="spacer" />

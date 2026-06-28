@@ -7,7 +7,7 @@ import { Fertilizer } from "./ui/Fertilizer";
 import { Calendar } from "./ui/Calendar";
 import { ResultField } from "./ui/ResultField";
 import { ResultFruit } from "./ui/ResultFruit";
-import type { Crop } from "./lib/types";
+import type { Crop, SoilLevel } from "./lib/types";
 import type { FieldResult } from "./lib/fertilizer/field";
 import type { FruitDose } from "./lib/fertilizer/fruit";
 
@@ -32,6 +32,7 @@ function App() {
   const [profile, setProfile]       = useState<Profile | null>(loadProfile);
   const [activeCrop, setActiveCrop] = useState<Crop | null>(null);
   const [fieldResult, setFieldResult] = useState<FieldResult | null>(null);
+  const [fieldSoilN, setFieldSoilN]   = useState<SoilLevel>("medium");
   const [fruitDoses, setFruitDoses]   = useState<FruitDose[] | null>(null);
 
   function handleSetupDone(p: Profile) {
@@ -44,9 +45,10 @@ function App() {
     setScreen("home");
   }
 
-  function handleFieldResult(crop: Crop, result: FieldResult) {
+  function handleFieldResult(crop: Crop, result: FieldResult, soilN: SoilLevel) {
     setActiveCrop(crop);
     setFieldResult(result);
+    setFieldSoilN(soilN);
     setScreen("result-field");
   }
 
@@ -88,6 +90,7 @@ function App() {
       <ResultField
         crop={activeCrop}
         result={fieldResult}
+        soilN={fieldSoilN}
         onBack={() => setScreen("home")}
       />
     );

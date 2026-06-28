@@ -1,13 +1,7 @@
 import type { Crop } from "../lib/types";
 import type { FruitDose } from "../lib/fertilizer/fruit";
 import { DISCLAIMER_TEXT } from "./Disclaimer";
-
-/** Render a [number, number] range as "a–b" or just "a" when both ends are equal. */
-function fmtRange(r: readonly [number, number], dp = 1): string {
-  const a = parseFloat(r[0].toFixed(dp));
-  const b = parseFloat(r[1].toFixed(dp));
-  return a === b ? String(a) : `${a}–${b}`;
-}
+import { fmtRange } from "./format";
 
 function isZeroRange(r: readonly [number, number]): boolean {
   return r[0] === 0 && r[1] === 0;
@@ -31,20 +25,28 @@ export function ResultFruit({ crop, doses, onBack }: Props) {
       </div>
 
       <div className="screen-body">
-        <div className="stage-list">
-          {applicable.map((dose, i) => (
-            <div key={i} className="stage-card">
-              <div className="stage-header">
-                <div className="stage-name">{dose.stage}</div>
-                <div className="stage-formula">{dose.formula}</div>
+        {applicable.length === 0 ? (
+          <div className="cal-empty">
+            ต้นอายุนี้ยังไม่ต้องใส่ปุ๋ยตามสูตรนี้
+            <br />
+            ดูแลบำรุงต้นทั่วไปก่อน
+          </div>
+        ) : (
+          <div className="stage-list">
+            {applicable.map((dose, i) => (
+              <div key={i} className="stage-card">
+                <div className="stage-header">
+                  <div className="stage-name">{dose.stage}</div>
+                  <div className="stage-formula">{dose.formula}</div>
+                </div>
+                <div className="stage-amount">
+                  {fmtRange(dose.kgPerTreeRange)} กก./ต้น
+                </div>
+                <div className="stage-when">🕐 {dose.whenNote}</div>
               </div>
-              <div className="stage-amount">
-                {fmtRange(dose.kgPerTreeRange)} กก./ต้น
-              </div>
-              <div className="stage-when">🕐 {dose.whenNote}</div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Source attribution */}
         <div className="source-line">

@@ -31,7 +31,7 @@ const AGE_OPTIONS: { value: AgeBand; label: string; sub: string }[] = [
 ];
 
 interface Props {
-  onFieldResult: (crop: Crop, result: FieldResult) => void;
+  onFieldResult: (crop: Crop, result: FieldResult, soilN: SoilLevel) => void;
   onFruitResult: (crop: Crop, doses: FruitDose[]) => void;
   onBack: () => void;
 }
@@ -65,7 +65,7 @@ export function Fertilizer({ onFieldResult, onFruitResult, onBack }: Props) {
   function handleSoilSubmit() {
     if (!crop) return;
     const result = recommendField(crop, { n: soilN, p: soilP, k: soilK });
-    onFieldResult(crop, result);
+    onFieldResult(crop, result, soilN);
   }
 
   function handleAgeSubmit(age: AgeBand) {

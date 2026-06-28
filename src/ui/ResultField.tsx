@@ -1,21 +1,22 @@
-import type { Crop } from "../lib/types";
+import type { Crop, SoilLevel } from "../lib/types";
 import type { FieldResult } from "../lib/fertilizer/field";
 import { DISCLAIMER_TEXT } from "./Disclaimer";
+import { fmtRange } from "./format";
 
-/** Render a [number, number] range as "a–b" or just "a" when both ends are equal. */
-function fmtRange(r: readonly [number, number], dp = 1): string {
-  const a = parseFloat(r[0].toFixed(dp));
-  const b = parseFloat(r[1].toFixed(dp));
-  return a === b ? String(a) : `${a}–${b}`;
-}
+const SOIL_N_LABELS: Record<SoilLevel, string> = {
+  low:    "ต่ำ",
+  medium: "ปานกลาง",
+  high:   "สูง",
+};
 
 interface Props {
   crop: Crop;
   result: FieldResult;
+  soilN: SoilLevel;
   onBack: () => void;
 }
 
-export function ResultField({ crop, result, onBack }: Props) {
+export function ResultField({ crop, result, soilN, onBack }: Props) {
   return (
     <div className="screen">
       <div className="screen-header">
@@ -49,6 +50,11 @@ export function ResultField({ crop, result, onBack }: Props) {
               </div>
               <div className="nutrient-name">โพแทสเซียม</div>
             </div>
+          </div>
+          {/* Soil-N collected for display; N target is yield-driven (see field.ts) */}
+          <div className="soil-kit-hint" style={{ marginTop: "6px" }}>
+            ไนโตรเจนในดินที่วัดได้: <strong>{SOIL_N_LABELS[soilN]}</strong>
+            {" "}(N เป้าหมายคำนวณจากผลผลิต)
           </div>
         </div>
 

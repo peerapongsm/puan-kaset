@@ -7,6 +7,8 @@ export interface FieldResult {
 
 const mapRange = (r: Range, f: (x: number) => number): Range => [f(r[0]), f(r[1])];
 
+// Note: soil.n is intentionally unused in the calculation — N target is yield-driven via ff.n;
+// soil-N is collected only for display on the result screen.
 export function recommendField(
   crop: Crop,
   soil: { n: SoilLevel; p: SoilLevel; k: SoilLevel },
