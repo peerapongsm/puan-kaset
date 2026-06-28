@@ -12,7 +12,10 @@
   "calendarByRegion": {
     "north": [],
     "northeast": [],
-    "central": [],
+    "central": [
+      { "month": 5, "activities": ["เริ่มฤดูนาปี: เตรียมแปลง/หว่านกล้า"], "pests": ["หอยเชอรี่"] },
+      { "month": 7, "activities": ["ปักดำ/ดูแลระยะแตกกอ"], "pests": ["เพลี้ยกระโดดสีน้ำตาล"] }
+    ],
     "south": []
   }
 }
