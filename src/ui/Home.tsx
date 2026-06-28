@@ -13,9 +13,10 @@ const REGION_LABELS: Record<RegionKey, string> = {
 interface Props {
   profile: Profile;
   onSetup: () => void;
+  onFertilizer: () => void;
 }
 
-export function Home({ profile, onSetup }: Props) {
+export function Home({ profile, onSetup, onFertilizer }: Props) {
   const regionLabel = REGION_LABELS[profile.region as RegionKey] ?? profile.region;
 
   return (
@@ -30,9 +31,7 @@ export function Home({ profile, onSetup }: Props) {
         <div className="home-actions">
           <button
             className="btn-hero"
-            onClick={() => {
-              /* T9: fertilizer calculator */
-            }}
+            onClick={onFertilizer}
           >
             <span className="hero-icon">🌱</span>
             <div className="hero-text">
