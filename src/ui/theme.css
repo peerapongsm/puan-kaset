@@ -1,0 +1,423 @@
+/* ==========================================================================
+   เพื่อนเกษตร — Global Theme
+   Aesthetic: Thai Agricultural Warmth
+   - Warm parchment ground, deep forest green, harvest amber
+   - Leelawadee UI system font (Thai-first, Windows built-in)
+   - Large, bold tap targets for low-tech farmers
+   ========================================================================== */
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Palette */
+  --bg:            #fdf6e3;   /* warm parchment */
+  --bg-card:       #fffbf2;   /* card surface */
+  --primary:       #1a5c36;   /* deep forest green */
+  --primary-dark:  #134228;   /* hover/active */
+  --primary-tint:  #e6f4ec;   /* light green tint */
+  --accent:        #c87820;   /* harvest amber */
+  --accent-dark:   #a86018;   /* hover/active */
+  --accent-tint:   #fef4e2;   /* light amber tint */
+  --text:          #1a1a1a;   /* near-black */
+  --text-muted:    #5a5a5a;
+  --text-light:    #8c8c8c;
+  --border:        #d4c5a0;   /* warm tan */
+  --border-strong: #b0a080;
+  --warn-bg:       #fff2f2;
+  --warn-border:   #e09090;
+  --warn-text:     #7a1e1e;   /* deep red */
+  --white:         #ffffff;
+  --shadow:        rgba(26, 92, 54, 0.14);
+
+  /* Region colours */
+  --north:         #2e7d6e;   /* mountain teal */
+  --north-dark:    #24655a;
+  --northeast:     #7a5c14;   /* ochre */
+  --northeast-dark:#624a10;
+  --central:       #1a5c36;   /* same as primary */
+  --central-dark:  #134228;
+  --south:         #1a5c7d;   /* sea blue */
+  --south-dark:    #144a65;
+
+  /* Typography */
+  --font: 'Leelawadee UI', 'Thonburi', 'Tahoma', 'Arial Unicode MS', sans-serif;
+  --size-xs:   15px;
+  --size-sm:   17px;
+  --size-base: 20px;
+  --size-lg:   24px;
+  --size-xl:   28px;
+  --size-2xl:  34px;
+  --size-3xl:  44px;
+
+  /* Spacing */
+  --gap-xs:  8px;
+  --gap-sm:  14px;
+  --gap-md:  20px;
+  --gap-lg:  32px;
+  --gap-xl:  48px;
+
+  /* Shape */
+  --r-sm:  8px;
+  --r-md:  14px;
+  --r-lg:  20px;
+
+  /* Tap target floor */
+  --tap:   64px;
+}
+
+/* ---------- Base ---------- */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--size-base);
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* ---------- Screen Layout ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: var(--gap-md);
+  padding-bottom: var(--gap-lg);
+}
+
+.screen-header {
+  padding: var(--gap-lg) 0 var(--gap-md);
+  text-align: center;
+}
+
+.screen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+/* ---------- App Branding ---------- */
+.app-logo {
+  font-size: var(--size-2xl);
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.app-tagline {
+  font-size: var(--size-sm);
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ---------- Section Label ---------- */
+.section-label {
+  font-size: var(--size-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: var(--gap-sm);
+  padding-left: 2px;
+  border-left: 3px solid var(--accent);
+  padding-left: var(--gap-xs);
+}
+
+/* ---------- Primary Button (.btn) ----------
+   House rule: ALL calls-to-action must use .btn — never bare <a> or unstyled links.
+   .btn is always full-width, always has a background, always has rounded corners.
+   ------------------------------------------------------------------ */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 14px var(--gap-md);
+
+  font-family: var(--font);
+  font-size: var(--size-lg);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.3;
+
+  background-color: var(--primary);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: background-color 0.12s, transform 0.08s, box-shadow 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-dark);
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Variants */
+.btn-accent {
+  background-color: var(--accent);
+}
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary-tint);
+  box-shadow: none;
+}
+
+.btn-sm {
+  font-size: var(--size-sm);
+  min-height: 52px;
+  padding: 10px var(--gap-md);
+}
+
+/* ---------- Region Selection Buttons ---------- */
+.region-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-sm);
+}
+
+.btn-region {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  padding: var(--gap-md) var(--gap-sm);
+
+  font-family: var(--font);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  color: var(--white);
+  text-align: center;
+  line-height: 1.2;
+
+  background-color: var(--primary);
+  border: 3px solid transparent;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px var(--shadow);
+  transition: background-color 0.12s, transform 0.08s, box-shadow 0.12s, border-color 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn-region:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px var(--shadow);
+}
+
+.btn-region:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-region.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-tint), 0 4px 14px var(--shadow);
+}
+
+/* Region colour variants */
+.btn-region-north      { background-color: var(--north); }
+.btn-region-north:hover { background-color: var(--north-dark); }
+.btn-region-northeast      { background-color: var(--northeast); }
+.btn-region-northeast:hover { background-color: var(--northeast-dark); }
+.btn-region-central      { background-color: var(--central); }
+.btn-region-central:hover { background-color: var(--central-dark); }
+.btn-region-south      { background-color: var(--south); }
+.btn-region-south:hover { background-color: var(--south-dark); }
+
+/* ---------- Crop Checkboxes ---------- */
+.crop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-xs);
+}
+
+.crop-check {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  min-height: 54px;
+  padding: var(--gap-xs) var(--gap-sm);
+
+  font-family: var(--font);
+  font-size: var(--size-base);
+  color: var(--text);
+
+  background-color: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+
+  transition: border-color 0.12s, background-color 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.crop-check:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-tint);
+}
+
+.crop-check.checked {
+  border-color: var(--primary);
+  background-color: var(--primary-tint);
+}
+
+.crop-check input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ---------- Home Hero Buttons ---------- */
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md);
+}
+
+.btn-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  min-height: 110px;
+  padding: var(--gap-lg) var(--gap-md);
+  width: 100%;
+
+  font-family: var(--font);
+  font-size: var(--size-xl);
+  font-weight: 800;
+  color: var(--white);
+  text-align: left;
+  line-height: 1.3;
+
+  background-color: var(--primary);
+  border: none;
+  border-radius: var(--r-lg);
+  cursor: pointer;
+
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: background-color 0.12s, transform 0.08s, box-shadow 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn-hero:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px var(--shadow);
+}
+
+.btn-hero:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.btn-hero.accent {
+  background-color: var(--accent);
+}
+.btn-hero.accent:hover {
+  background-color: var(--accent-dark);
+}
+
+.hero-icon {
+  font-size: 48px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hero-text { flex: 1; }
+
+.hero-sub {
+  font-size: var(--size-sm);
+  font-weight: 400;
+  opacity: 0.88;
+  margin-top: 4px;
+}
+
+/* ---------- Disclaimer ---------- */
+.disclaimer-box {
+  background-color: var(--warn-bg);
+  border: 2px solid var(--warn-border);
+  border-radius: var(--r-md);
+  padding: var(--gap-md);
+  color: var(--warn-text);
+  line-height: 1.75;
+}
+
+.disclaimer-title {
+  font-size: var(--size-lg);
+  font-weight: 700;
+  margin-bottom: var(--gap-sm);
+}
+
+.disclaimer-footer {
+  font-size: var(--size-xs);
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.6;
+  padding: var(--gap-sm) 0 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Utilities ---------- */
+.spacer { flex: 1; }
+.mt-sm  { margin-top: var(--gap-sm); }
+.mt-md  { margin-top: var(--gap-md); }
+
+/* ---------- Scrollbar (Chromium/WebView2) ---------- */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
