@@ -1,0 +1,18 @@
+{
+  "slug": "durian",
+  "nameTh": "ทุเรียน",
+  "kind": "fruit",
+  "source": "กรมวิชาการเกษตร — คำแนะนำการใช้ปุ๋ยสำหรับไม้ผล",
+  "fruit": [
+    { "stage": "หลังตัดแต่งกิ่ง (บำรุงต้น)", "formula": "15-15-15",
+      "kgPerTreeByAge": { "young": [0.5, 0.5], "mid": [1, 2], "bearing": [2, 3] },
+      "whenNote": "หลังเก็บเกี่ยว/ตัดแต่งกิ่ง" },
+    { "stage": "ก่อนออกดอก", "formula": "15-5-20",
+      "kgPerTreeByAge": { "young": [0.5, 1], "mid": [2, 3], "bearing": [3, 4] },
+      "whenNote": "ก่อนออกดอก 1-2 เดือน" },
+    { "stage": "บำรุงผล", "formula": "12-12-17",
+      "kgPerTreeByAge": { "young": [0, 0], "mid": [2, 3], "bearing": [2, 4] },
+      "whenNote": "หลังติดผล 5-6 สัปดาห์" }
+  ],
+  "calendarByRegion": { "north": [], "northeast": [], "central": [], "south": [] }
+}
