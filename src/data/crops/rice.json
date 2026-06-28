@@ -1,0 +1,18 @@
+{
+  "slug": "rice",
+  "nameTh": "ข้าว",
+  "kind": "field",
+  "source": "กรมการข้าว (Rice Knowledge Bank) — คำแนะนำการใช้ปุ๋ยตามค่าวิเคราะห์ดิน",
+  "field": {
+    "targetYieldKgPerRai": 400,
+    "n": [8, 9],
+    "byP": { "low": [10, 10], "medium": [5, 10], "high": [0, 5] },
+    "byK": { "low": [6, 9], "medium": [3, 6], "high": [0, 3] }
+  },
+  "calendarByRegion": {
+    "north": [],
+    "northeast": [],
+    "central": [],
+    "south": []
+  }
+}
